@@ -164,6 +164,20 @@ WARNING: this command takes values in [???]
 `1U24 X102 Y300 Z100 E50`<br/>
 
 ***
+<h3>U25 - Set motor reversed flag</h3><br/>
+This command will overwrite reversed flag of the specific motor.<br/>
+If more than one axis will be specified, printer will overwrite each specified axis.
+All values except 0 will be treated as 1.
+
+<u>Usage:</u><br/>
+`1U25 {X[value]} {Y[value]} {Z[value]} {E[value]}`
+
+<u>Example:</u><br/>
+`1U25 X0`<br/>
+`1U25 Y1`<br/>
+`1U25 X0 Y1 Z1 E1`<br/>
+
+***
 <h3>U40 - Start SD card program</h3><br/>
 This command will start to executing GCode program form SD card in file 'FL.txt'.<br/>
 
