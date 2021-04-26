@@ -58,8 +58,8 @@ if more than one axis will be specified, printer will send one response per axis
 ***
 <h3>U10 - Absolute movement</h3><br/>
 This command will linearly move specified axses to the passed coordinations.<br/>
-If more than one axis will be specified, printer will calculate speed for diagonal movement.
-If F (speed of the movement) parameter wont be specified, last used speed value will be used.
+If more than one axis will be specified, printer will calculate speed for diagonal movement.<br/>
+If F (speed of the movement) parameter wont be specified, last used speed value will be used.<br/>
 Axis E is not include in calculating diagonal movement (it will always move with last or passed speed).
 
 <u>Usage:</u><br/>
@@ -77,8 +77,8 @@ Axis E is not include in calculating diagonal movement (it will always move with
 ***
 <h3>U11 - Relative movement</h3><br/>
 This command will linearly move specified axses relatively by the passed values.<br/>
-If more than one axis will be specified, printer will calculate speed for diagonal movement.
-If F (speed of the movement) parameter wont be specified, last used speed value will be used.
+If more than one axis will be specified, printer will calculate speed for diagonal movement.<br/>
+If F (speed of the movement) parameter wont be specified, last used speed value will be used.<br/>
 Axis E is not include in calculating diagonal movement (it will always move with last or passed speed).
 
 <u>Usage:</u><br/>
@@ -94,9 +94,41 @@ Axis E is not include in calculating diagonal movement (it will always move with
  - speed is implemented as one value shared with all axis (including E)
 
 ***
+<h3>U12 - Clockwise arc motion at feedrate</h3><br/>
+This command will move specified axses clockwise arc motion by the passed values.<br/>
+Axis used in command is specified by U26 command (G17, G18, G19 in GCode).<br/>
+X, Y, Z parameters specify destination point of each axis (taken will be only 2 axes specified by U26). If no used (from U26) parameters will be passed, full circle will be drawn.<br/>
+I, J, K parameters specify circle center relatively to start position (taken will be only 2 axes specified by U26). If no used (from U26) parameters will be passed, current it will mean take 0 instead.<br/>
+If F (speed of the movement) parameter wont be specified, last used speed value will be used.<br/>
+Axis E is not include in calculating arc motion movement (it will always move with last or passed speed).
+
+<u>Usage:</u><br/>
+`1U12 {X[value]} {Y[value]} {Z[value]} {E[value]} {I[value]} {J[value]} {K[value]} {F[value]}`
+
+<u>Example:</u><br/>
+`1U12 X10 Y10 I10 F5`<br/>
+`1U12 I5 J5 F10`<br/>
+
+***
+<h3>U13 - Counterclockwise arc motion at feedrate</h3><br/>
+This command will move specified axses counterclockwise arc motion by the passed values.<br/>
+Axis used in command is specified by U26 command (G17, G18, G19 in GCode).<br/>
+X, Y, Z parameters specify destination point of each axis (taken will be only 2 axes specified by U26). If no used (from U26) parameters will be passed, full circle will be drawn.<br/>
+I, J, K parameters specify circle center relatively to start position (taken will be only 2 axes specified by U26). If no used (from U26) parameters will be passed, current it will mean take 0 instead.<br/>
+If F (speed of the movement) parameter wont be specified, last used speed value will be used.<br/>
+Axis E is not include in calculating arc motion movement (it will always move with last or passed speed).
+
+<u>Usage:</u><br/>
+`1U13 {X[value]} {Y[value]} {Z[value]} {E[value]} {I[value]} {J[value]} {K[value]} {F[value]}`
+
+<u>Example:</u><br/>
+`1U13 X10 Y10 I10 F5`<br/>
+`1U13 I5 J5 F10`<br/>
+
+***
 <h3>U20 - Set axis position</h3><br/>
 This command will overwrite position value of axis without any physical movement.<br/>
-If more than one axis will be specified, printer will overwrite each specified axis.
+If more than one axis will be specified, printer will overwrite each specified axis.<br/>
 WARNING: unlike commands U10 and U11 this command takes values in [mm/min]
 
 <u>Usage:</u><br/>
@@ -110,7 +142,7 @@ WARNING: unlike commands U10 and U11 this command takes values in [mm/min]
 ***
 <h3>U21 - Set axis position zero</h3><br/>
 This command will overwrite position zero value of axis.<br/>
-If more than one axis will be specified, printer will overwrite each specified axis.
+If more than one axis will be specified, printer will overwrite each specified axis.<br/>
 WARNING: unlike commands U10 and U11 this command takes values in [mm/min]
 
 <u>Usage:</u><br/>
@@ -124,7 +156,7 @@ WARNING: unlike commands U10 and U11 this command takes values in [mm/min]
 ***
 <h3>U22 - Set axis position end</h3><br/>
 This command will overwrite position end value of axis.<br/>
-If more than one axis will be specified, printer will overwrite each specified axis.
+If more than one axis will be specified, printer will overwrite each specified axis.<br/>
 WARNING: unlike commands U10 and U11 this command takes values in [mm/min]
 
 <u>Usage:</u><br/>
@@ -138,7 +170,7 @@ WARNING: unlike commands U10 and U11 this command takes values in [mm/min]
 ***
 <h3>U23 - Set axis max speed</h3><br/>
 This command will overwrite max speed value of axis.<br/>
-If more than one axis will be specified, printer will overwrite each specified axis.
+If more than one axis will be specified, printer will overwrite each specified axis.<br/>
 WARNING: this command takes values in [???]
 
 <u>Usage:</u><br/>
@@ -152,7 +184,7 @@ WARNING: this command takes values in [???]
 ***
 <h3>U24 - Set axis step size</h3><br/>
 This command will overwrite step size value of axis.<br/>
-If more than one axis will be specified, printer will overwrite each specified axis.
+If more than one axis will be specified, printer will overwrite each specified axis.<br/>
 WARNING: this command takes values in [???]
 
 <u>Usage:</u><br/>
@@ -166,7 +198,7 @@ WARNING: this command takes values in [???]
 ***
 <h3>U25 - Set motor reversed flag</h3><br/>
 This command will overwrite reversed flag of the specific motor.<br/>
-If more than one axis will be specified, printer will overwrite each specified axis.
+If more than one axis will be specified, printer will overwrite each specified axis.<br/>
 All values except 0 will be treated as 1.
 
 <u>Usage:</u><br/>
@@ -178,8 +210,34 @@ All values except 0 will be treated as 1.
 `1U25 X0 Y1 Z1 E1`<br/>
 
 ***
+<h3>U26 - Plane Selection (for circular milling operations)</h3><br/>
+This command will set plane for circular move operations.<br/>
+X, Y, Z parameters could be passed, but only 2 of 3, if command will contain more of less than 2 parameters error will be thrown
+
+<u>Usage:</u><br/>
+`1U26 {X} {Y} {Z}`
+
+<u>Example:</u><br/>
+`1U26 X Y`<br/>
+`1U26 X Z`<br/>
+`1U26 Y Z`<br/>
+
+***
+<h3>U27 - Set angle step (for circular milling operations)</h3><br/>
+This command will set angle step for circular move operations.<br/>
+Passed value must be between _ANGLE_MIN_VAL (0.01 dgr) and _ANGLE_MAX_VAL (45. dgr)<br/>
+WARNING: this value wont be saved after turn off the power (default is 1. dgr)!
+
+<u>Usage:</u><br/>
+`1U27 {V[value]}`
+
+<u>Example:</u><br/>
+`1U27 {V10}`<br/>
+`1U27 {V1.5}`<br/>
+
+***
 <h3>U40 - Start SD card program</h3><br/>
-This command will start to executing GCode program form SD card in file 'FL.txt'.<br/>
+This command will start to executing GCode program form SD card in file 'FL.txt'.
 
 <u>Usage:</u><br/>
 `[priority]U24 {X[value]} {Y[value]} {Z[value]} {E[value]}`
