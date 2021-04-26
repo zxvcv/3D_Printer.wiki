@@ -56,6 +56,17 @@ if more than one axis will be specified, printer will send one response per axis
 `1U02 X Y Z E`<br/>
 
 ***
+<h3>U03 - Get GCode global settings</h3><br/>
+After this command printer will send all current global settings in format:<br/>
+`3U03 [speed] [angle_step] [positioning_mode] [circle_move_mode] [planeSelectionX][planeSelectionY][planeSelectionZ]`
+
+<u>Usage:</u><br/>
+`1U03`
+
+<u>Example:</u><br/>
+`1U03`<br/>
+
+***
 <h3>U10 - Absolute movement</h3><br/>
 This command will linearly move specified axses to the passed coordinations.<br/>
 If more than one axis will be specified, printer will calculate speed for diagonal movement.<br/>
